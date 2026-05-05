@@ -1,3 +1,4 @@
+#line 2 "src\\1-stdprint-string.cpp"
 #include <iostream>
 #include <fstream>
 #include <filesystem>
@@ -16,6 +17,8 @@
 #include <fmt/std.h>
 #include <fmt/ranges.h>
 #include "common.h"
+
+#include "minidebug.h"
 
 //////////////////
 // User options //
@@ -50,7 +53,7 @@ using fmt::print, fmt::format;
 #ifdef MANIFEST_ENABLED
 #define ACP2U(x) (x)
 #else
-#define ACP2U(x) (Ansi2utf(x))
+#define ACP2U(x) (ansi2utf(x))
 #endif // MANIFEST_ENABLED
 
 namespace fs = std::filesystem;
@@ -88,31 +91,49 @@ BOOL stupidCallback(LPSTR cp) {
     return 1;
 }
 
-std::string Ansi2utf(const std::string &src_ansi, UINT src_cp = CP_ACP) {
+std::string ansi2utf(const std::string &src_ansi, UINT src_cp = CP_ACP) {
     if (src_ansi.empty()) {
+        return std::string{};
+    }
+    
+    // Ansi (1251) to WTF
+    int tmp_wstr_size {MultiByteToWideChar(src_cp, NULL, src_ansi.data(), src_ansi.size(), nullptr, NULL)};
+    auto tmp_wstr = std::make_unique<wchar_t[]>(tmp_wstr_size);
+    MultiByteToWideChar(src_cp, NULL, src_ansi.data(), src_ansi.size(), tmp_wstr.get(), tmp_wstr_size);
+    
+    // WTF to UTF-8
+    int dst_utf_size {WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.get(), tmp_wstr_size, nullptr, 0, 0, 0)};
+    std::string dst_utf{ std::string(static_cast<size_t>(dst_utf_size), '\0')};
+    WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.get(), tmp_wstr_size, dst_utf.data(), dst_utf_size, 0, 0);
+
+    return dst_utf;
+}
+
+std::string wide2utf(const std::wstring &tmp_wstr) {
+    if (tmp_wstr.empty()) {
         return std::string{};
     }
     
     // .size() does NOT inlcude the null byte, but std::string str[str.size()] is guaranteed to be 0 since C++11.
     // Null-terminated wchar_t* is 00 00 on Windows, 00 00 00 00 everywhere else.
-
-    // Ansi (1251) to WTF
-    print("Crap catcher Ansi2utf() No{}\n", __COUNTER__);
-    int tmp_wstr_size {MultiByteToWideChar(src_cp, NULL, src_ansi.data(), src_ansi.size(), nullptr, NULL)};
-    print("Crap catcher Ansi2utf() No{}\n", __COUNTER__);
-    // allout(<< "Ansi2utf: tmp_wstr_size=" << tmp_wstr_size << " for src_ansi=" << src_ansi << std::endl);
-    auto tmp_wstr = std::make_unique<wchar_t[]>(tmp_wstr_size);
-    MultiByteToWideChar(src_cp, NULL, src_ansi.data(), src_ansi.size(), tmp_wstr.get(), tmp_wstr_size);
-    print("Crap catcher Ansi2utf() No{}\n", __COUNTER__);
-    
     // WTF to UTF-8
-    int dst_utf_size {WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.get(), tmp_wstr_size, nullptr, 0, 0, 0)};
-    print("Crap catcher Ansi2utf() No{}\n", __COUNTER__);
+    int dst_utf_size {WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.data(), tmp_wstr.size(), nullptr, 0, 0, 0)};
     std::string dst_utf{ std::string(static_cast<size_t>(dst_utf_size), '\0')};
-    WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.get(), tmp_wstr_size, dst_utf.data(), dst_utf_size, 0, 0);
-    print("Crap catcher Ansi2utf() No{}\n", __COUNTER__);
+    WideCharToMultiByte(CP_UTF8, NULL, tmp_wstr.data(), tmp_wstr.size(), dst_utf.data(), dst_utf_size, 0, 0);
 
     return dst_utf;
+}
+
+std::wstring utf2wide(const std::string &src_utf) {
+    if (src_utf.empty()) {
+        return std::wstring{};
+    }
+
+    int tmp_wstr_size {MultiByteToWideChar(CP_UTF8, NULL, src_utf.data(), src_utf.size(), nullptr, NULL)};
+    // auto tmp_wstr = std::make_unique<wchar_t[]>(tmp_wstr_size);
+    std::wstring tmp_wstr(tmp_wstr_size, L'\0');
+    MultiByteToWideChar(CP_UTF8, NULL, src_utf.data(), src_utf.size(), tmp_wstr.data(), tmp_wstr_size);
+    return tmp_wstr;
 }
 
 void unfuckCout() {
@@ -191,7 +212,7 @@ void ListSupportedCodepages() {
     PrintCPInfo(CP_THREAD_ACP); // CP_THREAD_ACP
     allprint("\nCP_ACP:\n");
     PrintCPInfo(CP_ACP);
-    allprint("\nCurrent locale={}\n" "ofile.getloc={}\n",std::setlocale(LC_ALL, nullptr),
+    allprint("\nGetACP()={}\nCurrent locale={}\n" "ofile.getloc={}\n", GetACP(), std::setlocale(LC_ALL, nullptr),
         ofile.getloc().name());
     unfuckCout();
 }
@@ -235,7 +256,7 @@ int PrintArgs(int argc, char **argv) {
     #ifdef MANIFEST_ENABLED
         const std::string arg{argv[i]};
     #else
-        const std::string arg{Ansi2utf(argv[i])};
+        const std::string arg{ansi2utf(argv[i])};
     #endif
         allprint("argv[{}]:\n{}\n", i, arg);
         unfuckCout();
@@ -251,7 +272,7 @@ void InputTest() {
     // std::cin >> str;
     // std::cin.ignore(1, '\n');
     // CIN_STATE("cin state after cin: ");
-    allprint("\nEntered string:\n{}\nIn UTF-8:\n{}\n", (str), Ansi2utf(str, GetConsoleCP()));
+    allprint("\nEntered string:\n{}\nIn UTF-8:\n{}\n", (str), ansi2utf(str, GetConsoleCP()));
     unfuckCout();
 }
 
@@ -264,26 +285,60 @@ void pause() {
 
 
 int main(int argc, char **argv) {
-    try {
-        HANDLE hcsb = CreateFileA("CONOUT$", GENERIC_WRITE | GENERIC_READ,
-        FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-        CONSOLE_FONT_INFOEX cfi = {sizeof(cfi)};
-        cfi.nFont = 0;
-        SetCurrentConsoleFontEx(hcsb, FALSE, &cfi);
+try
+{
+    HANDLE hcsb = CreateFileA("CONOUT$", GENERIC_WRITE | GENERIC_READ,
+                              FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    CONSOLE_FONT_INFOEX cfi = {sizeof(cfi)};
+    cfi.nFont = 0;
+    cfi.dwFontSize.X = 0;
+    cfi.dwFontSize.Y = 14;
+    cfi.FontFamily = FF_DONTCARE; // 54
+    cfi.FontWeight = 700; // 400 regular, 700 Semibold (closer to what 8x12 bitmap is, visually)
+    memset(cfi.FaceName, 0, sizeof(cfi.FaceName));
+    wcscpy(cfi.FaceName, L"Consolas");
+    
+    DWORD dwMode{};
+    GetConsoleMode(hcsb, &dwMode);
+    dwMode |= ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    if (!SetConsoleMode(hcsb, dwMode)) {
+        miniprintlocln();
+        return 1;
+    }
+    if (!SetCurrentConsoleFontEx(hcsb, FALSE, &cfi)) {
+        miniprintlocln();
+        return 1;
+    }
+    miniprintf("Printf test!\n");
+    miniprint("Print test!\n");
+    miniprintlocln();
+    miniprintflocln();
+    miniprintval("{}", cfi.nFont);
+    miniprintvalloc("{}, {}", cfi.dwFontSize.X, cfi.dwFontSize.Y);
+    miniprintfval("%d", FF_DONTCARE);
+    miniprintfvalloc("%s", wide2utf(cfi.FaceName).c_str());
+    
+    
     print("{}\n", APP_NAME);
     fs::path workdir{fs::current_path()};
-    print("Using files: {}\n", (workdir/"1-out(-in).txt").string());
-    
+    print("Using files: {}\n", (workdir / "1-out(-in).txt").string());
+
     // #if FILES_FOR_CIN_COUT == 1
     // ibuf = std::cin.rdbuf(ifile.rdbuf());
     // obuf = std::cout.rdbuf(ofile.rdbuf());
     // #endif
-    
-    ofile.open(workdir/"1-print-out.txt", std::ios_base::trunc | std::ios_base::binary);
-    if (!ofile) { print("Could not open/create {}\n", (workdir/"1-print-out.txt").string()); }
-    ifile.open(workdir/"1-print-in.txt");
-    if (!ifile) { print("Could not open {}\n", (workdir/"1-print-in.txt").string()); }
-    else { ibuf = std::cin.rdbuf(ifile.rdbuf()); }
+
+    ofile.open(workdir / "1-print-out.txt", std::ios_base::trunc | std::ios_base::binary);
+    if (!ofile) {
+        print("Could not open/create {}\n", (workdir / "1-print-out.txt").string());
+    }
+    ifile.open(workdir / "1-print-in.txt");
+    if (!ifile) {
+        print("Could not open {}\n", (workdir / "1-print-in.txt").string());
+    }
+    else {
+        ibuf = std::cin.rdbuf(ifile.rdbuf());
+    }
 
 #ifdef SET_STDOUT_VBUF_ENABLED
     setvbuf(stdout, nullptr, _IOFBF, 1000); // Is there a "correct" C++ way of doing this?
@@ -343,11 +398,13 @@ int main(int argc, char **argv) {
     if (!SetConsoleCP(original_cp)) { print("SetConsoleCP({}) failed: {}\n", original_cp, GetLastError()); }
     if (!SetConsoleOutputCP(original_output_cp)) { print("SetConsoleOutputCP({}) failed: {}\n", original_output_cp, GetLastError()); }
 #endif // CHANGE_CP_ENABLED
-            CloseHandle(hcsb);
-    } catch (const std::exception &e) {
-        std::printf("%s\n", e.what());
-        pause();
-    }
+    CloseHandle(hcsb);
+}
+catch (const std::exception &e)
+{
+    std::printf("%s\n", e.what());
+    pause();
+}
 
     return 0;
 }
