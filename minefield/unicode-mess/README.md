@@ -1,5 +1,5 @@
 - `m` — manifest (see `src/Test.exe.manifest`). Makes thread CP (argv[], WinAPI ...A functions) UTF-8, but only on Windows 10 1903+.
-- `l` — locale: `std::locale::global(std::locale(".utf-8"))`, also does `std::setlocale(LC_ALL, ".utf-8")`.
+- `l` — locale: <pre><code class="highlight-source-c++">std::locale::global(std::locale(".utf-8"))</code></pre>, also does `std::setlocale(LC_ALL, ".utf-8")`.
 - `s` — SetConsole[Output]CP. SetConsoleCP(GetACP()) turns OEM to ANSI (866 to 1251).
 
 The following is an equivalent of running `chcp 65001` manually in the terminal before running the application:
@@ -7,7 +7,6 @@ The following is an equivalent of running `chcp 65001` manually in the terminal 
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 ```
-
 
 |manifest|setlocale|chcp|Data codepage|ConsoleCP|Win 7                                                                      |Win 10+ cmd|wt           |
 |--------|---------|----|-------------|---------|---------------------------------------------------------------------------|-----------|-------------|
