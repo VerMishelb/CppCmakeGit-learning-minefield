@@ -300,7 +300,7 @@ try
     
     DWORD dwMode{};
     GetConsoleMode(hcsb, &dwMode);
-    dwMode |= ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    dwMode |= ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING; // I don't remember what this was for.
     if (!SetConsoleMode(hcsb, dwMode)) {
         miniprintlocln();
         return 1;
