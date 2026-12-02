@@ -29,13 +29,14 @@ Setting console _input_ CP to UTF-8 only works correctly in Windows Terminal (`w
 |✔       |✔       |✔   |UTF-8        |65001    |                                                                           |                       |Input works. |
 
 **NOTE:**  
-Printing 1251/UTF-8 characters while:
+Printing (using std::print or fmt::print) 1251/UTF-8 characters while:
 1. Using classic CMD;
 2. setlocale/chcp is active;
 3. Consolas has been set AFTER the app itself was started (by right clicking the title bar after launching it with double-click, or by starting it from a manually launched CMD),
 
 will **crash Visual C++ Runtime** ("Abort has been called" error).
 If you wrap that into `try {} catch ()`, the resulting error is `A device attached to the system is not functioning`.
+If you use std::cout, you get badbit set instead, which is also not great but at least not it's not runtime-deadly.
 
 A relatively easy way to solve that is either to ask people to set it before proceeding (which is hard to enforce) or by manually overriding the console font with this code:
 ```cpp
@@ -65,6 +66,9 @@ In fact, this locale change was the first thing that caused me a VC++ runtime cr
 **Why we need setlocale(LC_ALL, ".UTF8") anyway:**  
 Since Windows 10 1803, 10.0.17134.0, UCRT supports UTF-8. This means that all C runtime functions can now expect and work with UTF-8. This includes `A` WinAPI functions (e.g. `CreateFileA`), `mbtowcs`, `mkdir` and other cool stuff, and you DON'T need to change ACP to make these work. LC_CTYPE should also work.
 
+# Things to check
+* How exactly the behaviour of cout, printf and print differs from each other under all tests and systems.
+* What affects A functions. It's probably the manifest but I am not sure whether setlocale would work with statically linked UCRT, Windows 7 and A fuctions.
 ___
 Links:
 * [setlocale(LC_ALL, ".UTF8")](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/setlocale-wsetlocale?view=msvc-170)
