@@ -1,6 +1,6 @@
 #include <print>
 
 int main(int argc, char **argv) {
-    std::println("Hello, мир.");
+    std::println("Hello, world!");
     return 0;
 }
