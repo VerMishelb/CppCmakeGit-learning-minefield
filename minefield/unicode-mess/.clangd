@@ -1,0 +1,7 @@
+# Please, use standalone clangd. LLVM installer has a very outdated one.
+CompileFlags:
+    Add: [ -Wno-everything,
+        /W4,
+        -pedantic
+    ]
+    CompilationDatabase: "build"

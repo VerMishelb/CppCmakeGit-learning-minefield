@@ -244,7 +244,7 @@ console cp  text            terminal
 Moral of the story:
 - Win 10 1903+ the process code page will always be UTF-8. This is a direct quote from the docs. No idea what it means because it doesn't really help.
 
-- MSVC will fight you unles you pass a /utf-8 flag, that changes "execution charset" and "source charset". I'd say that nowadays this flag is mandatory.
+- MSVC will fight you unless you pass a /utf-8 flag, that changes "execution charset" and "source charset". I'd say that nowadays this flag is mandatory.
   I suspect that execution charset specifically may be different for Windows XP, but I'm not the one to test.
   The execution character set is the encoding used for the text of your program that is input to the compilation phase after all preprocessing steps.
   This character set is used for the internal representation of any string or character literals in the compiled code.
