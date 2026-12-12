@@ -300,7 +300,7 @@ try
     
     DWORD dwMode{};
     GetConsoleMode(hcsb, &dwMode);
-    dwMode |= ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING; // I don't remember what this was for.
+    dwMode |= ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING; // This was necessary to force Win10 terminal to read virtual sequences (colours etc).
     if (!SetConsoleMode(hcsb, dwMode)) {
         miniprintlocln();
         return 1;
