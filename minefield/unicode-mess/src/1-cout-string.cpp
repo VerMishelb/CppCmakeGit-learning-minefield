@@ -126,7 +126,8 @@ void PrintCPInfo(unsigned int cp) {
     char unicode_default_char[4]={};
     mbstate_t mbstate{};
     size_t retval{};
-    wcrtomb_s(&retval, unicode_default_char, cp_info.UnicodeDefaultChar, &mbstate);
+    // wcrtomb_s(&retval, unicode_default_char, cp_info.UnicodeDefaultChar, mbstate); // Fails on mingw for some fucking reason
+    wcrtomb_s(&retval, unicode_default_char,4,  cp_info.UnicodeDefaultChar, &mbstate);
 
     allout(<<
         "cp_info.CodePage=" <<

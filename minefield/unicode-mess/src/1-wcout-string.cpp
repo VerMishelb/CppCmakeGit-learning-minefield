@@ -27,8 +27,8 @@
 
 #ifdef MIRROR_STDOUT_TO_A_FILE
     #define allout(arg) \
-        std::wcout##arg; \
-        ofile##arg;
+        std::wcout arg; \
+        ofile arg;
 #else
     #define allout(arg) std::wcout##arg;
 #endif // MIRROR_STDOUT_TO_A_FILE

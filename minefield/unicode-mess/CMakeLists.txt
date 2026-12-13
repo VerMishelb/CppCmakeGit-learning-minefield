@@ -75,6 +75,17 @@ PUBLIC
 # l - setlocale
 # s - SetConsole[Output]CP
 set(C_LOCALE_DEF SET_C_LOCALE=".utf8")
+if (MINGW)
+message("MinGW detected.")
+endif()
+
+set(TG_NAME magnum_opus)
+add_executable(${TG_NAME} src/magnum_opus.cpp 
+src/Test.exe.manifest
+)
+target_link_libraries(${TG_NAME} PRIVATE texts $<${MINGW}:stdc++exp>)
+target_link_options(${TG_NAME} PRIVATE $<${MINGW}:-static>)
+target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 
 set(TG_NAME basic)
 add_executable(${TG_NAME} src/1-cout-string.cpp)
@@ -132,24 +143,24 @@ if(${COMPILE_PRINT_TESTS})
 set(TG_NAME print)
 set(TG_SRC src/1-stdprint-string.cpp)
 add_executable(${TG_NAME} ${TG_SRC})
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 
 set(TG_NAME print-l)
 add_executable(${TG_NAME} ${TG_SRC})
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE ${C_LOCALE_DEF})
 
 set(TG_NAME print-s)
 add_executable(${TG_NAME} ${TG_SRC})
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE CHANGE_CP_ENABLED)
 
 set(TG_NAME print-ls)
 add_executable(${TG_NAME} ${TG_SRC})
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE ${C_LOCALE_DEF} CHANGE_CP_ENABLED)
 
@@ -157,25 +168,25 @@ target_compile_definitions(${TG_NAME} PRIVATE ${C_LOCALE_DEF} CHANGE_CP_ENABLED)
 
 set(TG_NAME print-m)
 add_executable(${TG_NAME} ${TG_SRC} "src/Test.exe.manifest")
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE MANIFEST_ENABLED)
 
 set(TG_NAME print-ml)
 add_executable(${TG_NAME} ${TG_SRC} src/Test.exe.manifest)
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE MANIFEST_ENABLED ${C_LOCALE_DEF})
 
 set(TG_NAME print-ms)
 add_executable(${TG_NAME} ${TG_SRC} src/Test.exe.manifest)
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE MANIFEST_ENABLED CHANGE_CP_ENABLED)
 
 set(TG_NAME print-mls)
 add_executable(${TG_NAME} ${TG_SRC} src/Test.exe.manifest)
-target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt)
+target_link_libraries(${TG_NAME} PRIVATE texts fmt::fmt $<${MINGW}:stdc++exp>)
 target_include_directories(${TG_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 target_compile_definitions(${TG_NAME} PRIVATE MANIFEST_ENABLED ${C_LOCALE_DEF} CHANGE_CP_ENABLED)
 

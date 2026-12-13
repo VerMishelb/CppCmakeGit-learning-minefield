@@ -1,0 +1,34 @@
+{
+	"bmi-installation" : null,
+	"compiler-frontend-variant" : "GNU",
+	"compiler-id" : "GNU",
+	"compiler-simulate-id" : "",
+	"config" : "",
+	"cxx-modules" : {},
+	"database-info" : null,
+	"dir-cur-bld" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+	"dir-cur-src" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+	"dir-top-bld" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+	"dir-top-src" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+	"exports" : [],
+	"forward-modules-from-target-dirs" : [],
+	"include-dirs" : 
+	[
+		"src",
+		"lib\\fmt-12.1.0\\include"
+	],
+	"language" : "CXX",
+	"linked-target-dirs" : 
+	[
+		"D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/@cmake_cxx_std@synth_0.dir"
+	],
+	"module-dir" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-s.dir",
+	"sources" : 
+	{
+		"CMakeFiles/print-s.dir/src/1-stdprint-string.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp"
+		}
+	}
+}

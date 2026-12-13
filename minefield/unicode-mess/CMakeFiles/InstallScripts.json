@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/cmake_install.cmake",
+		"D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -166,7 +166,8 @@ void PrintCPInfo(unsigned int cp) {
     mbstate_t mbstate{};
     size_t retval{};
     print("Crap catcher No{}\n", __COUNTER__);
-    wcrtomb_s(&retval, unicode_default_char, cp_info.UnicodeDefaultChar, &mbstate);
+    // wcrtomb_s(&retval, unicode_default_char, cp_info.UnicodeDefaultChar, mbstate);
+    wcrtomb_s(&retval, unicode_default_char,4, cp_info.UnicodeDefaultChar, &mbstate);
     print("Crap catcher No{}\n", __COUNTER__);
     
     // WE CRASH HERE BEFORE THE ACP CALL (AND AFTER THE ACP CALL)

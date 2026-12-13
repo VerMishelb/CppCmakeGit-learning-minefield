@@ -1,0 +1,146 @@
+[
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\cc.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu2x -o CMakeFiles\\texts.dir\\src\\text_1251.c.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\text_1251.c",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/text_1251.c",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/texts.dir/src/text_1251.c.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\cc.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu2x -o CMakeFiles\\texts.dir\\src\\text_oem.c.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\text_oem.c",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/text_oem.c",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/texts.dir/src/text_oem.c.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\cc.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu2x -o CMakeFiles\\texts.dir\\src\\text_utf8.c.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\text_utf8.c",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/text_utf8.c",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/texts.dir/src/text_utf8.c.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\magnum_opus.dir\\src\\magnum_opus.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\magnum_opus.dir\\src\\magnum_opus.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\magnum_opus.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/magnum_opus.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/magnum_opus.dir/src/magnum_opus.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-l.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-l.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-l.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-s.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-s.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-s.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-ls.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-ls.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-ls.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DMANIFEST_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-m.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-m.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-m.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DMANIFEST_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-ml.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-ml.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-ml.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DMANIFEST_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-ms.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-ms.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-ms.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DMANIFEST_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\basic-mls.dir\\src\\1-cout-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\basic-mls.dir\\src\\1-cout-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-cout-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-cout-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/basic-mls.dir/src/1-cout-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-l.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-l.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-l.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-s.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-s.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-s.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-ls.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-ls.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-ls.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DMANIFEST_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-m.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-m.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-m.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DMANIFEST_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-ml.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-ml.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-ml.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DMANIFEST_ENABLED -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-ms.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-ms.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-ms.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -DCHANGE_CP_ENABLED -DMANIFEST_ENABLED -DSET_C_LOCALE=\\\".utf8\\\" -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -fmodules-ts -fmodule-mapper=CMakeFiles\\print-mls.dir\\src\\1-stdprint-string.cpp.obj.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\print-mls.dir\\src\\1-stdprint-string.cpp.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\src\\1-stdprint-string.cpp",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/src/1-stdprint-string.cpp",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/print-mls.dir/src/1-stdprint-string.cpp.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -std=gnu++23 -fmodule-only -fmodules-ts -fmodule-mapper=CMakeFiles\\@cmake_cxx_std@synth_0.dir\\9a00f7790542.bmi.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\@cmake_cxx_std@synth_0.dir\\9a00f7790542.bmi -c C:\\msys64\\ucrt64\\include\\c++\\16.2.0\\bits\\std.cc",
+  "file": "C:/msys64/ucrt64/include/c++/16.2.0/bits/std.cc",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/@cmake_cxx_std@synth_0.dir/9a00f7790542.bmi"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -std=gnu++23 -fmodule-only -fmodules-ts -fmodule-mapper=CMakeFiles\\@cmake_cxx_std@synth_0.dir\\9f89f0e990b3.bmi.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles\\@cmake_cxx_std@synth_0.dir\\9f89f0e990b3.bmi -c C:\\msys64\\ucrt64\\include\\c++\\16.2.0\\bits\\std.compat.cc",
+  "file": "C:/msys64/ucrt64/include/c++/16.2.0/bits/std.compat.cc",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/CMakeFiles/@cmake_cxx_std@synth_0.dir/9f89f0e990b3.bmi"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -o lib\\fmt-12.1.0\\CMakeFiles\\fmt.dir\\src\\format.cc.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\lib\\fmt-12.1.0\\src\\format.cc",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/src/format.cc",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/CMakeFiles/fmt.dir/src/format.cc.obj"
+},
+{
+  "directory": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess",
+  "command": "C:\\msys64\\ucrt64\\bin\\c++.exe -ID:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/include -std=gnu++23 -o lib\\fmt-12.1.0\\CMakeFiles\\fmt.dir\\src\\os.cc.obj -c D:\\dev\\prj\\CppCmakeGit-learning-minefield\\minefield\\unicode-mess\\lib\\fmt-12.1.0\\src\\os.cc",
+  "file": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/src/os.cc",
+  "output": "D:/dev/prj/CppCmakeGit-learning-minefield/minefield/unicode-mess/lib/fmt-12.1.0/CMakeFiles/fmt.dir/src/os.cc.obj"
+}
+]

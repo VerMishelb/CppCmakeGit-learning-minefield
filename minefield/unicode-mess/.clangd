@@ -1,7 +1,18 @@
 # Please, use standalone clangd. LLVM installer has a very outdated one.
 CompileFlags:
-    Add: [ -Wno-everything,
-        /W4,
-        -pedantic
+    Add: [ 
+        -Wall,
+        -Wextra,
+        # /W4,
+        -pedantic,
+        -Wno-c2y-extensions,
+        # -ferror-limit=0
+        # -xc++
+        # --target=x86_64-w64-mingw64
+    ]
+    Remove: [
+        -W*
     ]
     CompilationDatabase: "build"
+Completion:
+    ArgumentLists: Delimiters
