@@ -19,5 +19,6 @@
 *.pdb
 
 **/build/**
+**/CMakeFiles/**
 
 .vscode/
