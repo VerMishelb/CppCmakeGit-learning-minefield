@@ -14,8 +14,8 @@ option(OPT_STATIC_MSVCRT "Use static Visual C++ Runtime library." ON)
 option(OPT_WIN32_MANIFEST "Use manifest file when building for Windows." ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_C_STANDARD 23)
@@ -56,18 +56,18 @@ if (WIN32)
             ${CMAKE_CURRENT_SOURCE_DIR}/src/rc
         )
         configure_file(
-            src/rс/app.exe.manifest.in
-            src/rс/app.exe.manifest
+            src/rc/app.exe.manifest.in
+            src/rc/app.exe.manifest
             @ONLY
         )
         configure_file(
-            src/rс/app.rc.in
-            src/rс/app.rc
+            src/rc/app.rc.in
+            src/rc/app.rc
             @ONLY
         )
         target_sources(${PROJECT_NAME} PRIVATE
-            "${PROJECT_BINARY_DIR}/src/rс/app.exe.manifest"
-            "${PROJECT_BINARY_DIR}/src/rс/app.rc"
+            "${PROJECT_BINARY_DIR}/src/rc/app.exe.manifest"
+            "${PROJECT_BINARY_DIR}/src/rc/app.rc"
         )
     endif()
 endif()
