@@ -1,14 +1,9 @@
 #pragma once
 
 #ifdef WIN32
-    #define NOMINMAX
-    #include <ShlObj.h>
-    #include <windows.h>
+
 #endif // WIN32
 
-#if !defined(__PRETTY_FUNCTION__) && !defined(__GNUC__)
-    #define __PRETTY_FUNCTION__ __FUNCSIG__
-#endif
 
 #include <vector>
 #include <string>
@@ -48,7 +43,7 @@ ShowSaveFileDialogue(char const *title, char const *file_name, FileFormatFilter 
                      unsigned int filter_size,
                      std::filesystem::path default_folder = std::filesystem::path(),
                      bool force_folder_change = false);
-std::string GetWinAPIErrorString(DWORD err_code);
+std::string GetWinAPIErrorString(unsigned long err_code);
 std::string GetRegistryKey(char const *key);
 
 bool OverrideCmdFont(std::string_view const &face_name = "Consolas", short size_y = 16,

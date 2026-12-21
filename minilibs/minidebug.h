@@ -1,5 +1,5 @@
 /**
- * minidebug.h, 12.12.2026
+ * minidebug.h, 21.12.2026
  * Implements miniprint(f) on top of std::print (printf) that prints as "file.cpp:line, func(): {fmt}".
  * Copyright © 2025 VerMishelb <vermishelb535@gmail.com>.
  * Licensed under the WTFPL License. Do whatever you want with this.
@@ -14,15 +14,7 @@
  * Options. Define before the first file inclusion if needed.
  */
 
-// #define minidebug_DISABLE // Define this to replace all calls with nothing.
-#define minidebug_miniprint_FILEptr stderr, // Please, keep the comma in `stdout,` unless this arg is empty.
-// #define minidebug_miniprint_func std::print
-#define minidebug_miniprintf_func fprintf
-#define minidebug_colorise_output // If defined, escape sequences for colours will be used.
-#define minidebug_output_prefix minidebug_COLOUR_PREFIX "[mdbg] "
-#define minidebug_filepath minidebug_COLOUR_FILE __FILE__ // Set to `__FILE__` or `""`, or something else entirely that evaluates into a string.
-#define minidebug_pretty_function_on_msvc // See line 32
-#define minidebug_func_name __PRETTY_FUNCTION__ // replace with __func__ if necessary. Used for printing.
+#include "minidebug_config.h"
 
 /**
  * End of options.

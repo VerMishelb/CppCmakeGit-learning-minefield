@@ -3,30 +3,38 @@
  @author VerMishelb (vermishelb535@gmail.com)
  @brief Windows Vista+ WinAPI implementation of Open/Save file dialogues and native codepage
  conversion, tuned for UTF-8.
- @version 0.2
+ @version 0.3
  @date 2026-12-14
 
  @copyright Copyright © 2026 VerMishelb
 
 */
+#include "OpenDialogues.hpp"
 
+#define NOMINMAX
+#include <ShlObj.h>
 #include <combaseapi.h>
 #include <errhandlingapi.h>
 #include <shobjidl_core.h>
-#include <string>
-#include <vector>
+#include <windows.h>
 #include <winnt.h>
 #include <winreg.h>
+
+#include <algorithm>
+#include <cwctype>
+#include <print>
+#include <string>
+#include <vector>
+
+// #if !defined(__PRETTY_FUNCTION__) && !defined(__GNUC__)
+//     #define __PRETTY_FUNCTION__ __FUNCSIG__
+// #endif
+
 #define print_error(code)                                                                          \
     {                                                                                              \
         std::println(stderr, "{}:{} failed with code {:X}: {}", __func__, __LINE__, code,          \
                      GetWinAPIErrorString(code));                                                  \
     }
-
-#include "OpenDialogues.hpp"
-#include <print>
-#include <cwctype>
-#include <algorithm>
 
 /**
  @brief OS Filesystem namespace
@@ -74,7 +82,8 @@ std::string GetWinAPIErrorString(DWORD err_code) {
         std::print(stderr, "Error {}:{} - FormatMessageW() failed with code {:X}.", __func__,
                    __LINE__, fm_err);
         out = std::string{};
-    } else {
+    }
+    else {
         // If WideToUTF8 hits there, we are super dead.
         // fm_err = characters of resulting wide string
 
@@ -227,13 +236,15 @@ std::filesystem::path ShowOpenFileDialogue(char const *title, FileFormatFilter c
             out = std::filesystem::path(fullpath); // WideToUTF8
             CoTaskMemFree(fullpath);
             pShellItem->Release();
-        } else {
+        }
+        else {
             std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "Show", (uint32_t)hr,
                          GetWinAPIErrorString(hr));
         }
         if (pFolder) pFolder->Release();
         pFileOpenDialog->Release();
-    } else {
+    }
+    else {
         std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "CoCreateInstance",
                      (uint32_t)hr, GetWinAPIErrorString(hr));
     }
@@ -299,13 +310,15 @@ std::vector<std::filesystem::path> ShowOpenFileDialogueMulti(char const *title,
                 pShellItem->Release();
             }
             pShellItemArr->Release();
-        } else {
+        }
+        else {
             std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "Show", (uint32_t)hr,
                          GetWinAPIErrorString(hr));
         }
         if (pFolder) pFolder->Release();
         pFileOpenDialog->Release();
-    } else {
+    }
+    else {
         std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "CoCreateInstance",
                      (uint32_t)hr, GetWinAPIErrorString(hr));
     }
@@ -386,13 +399,15 @@ std::filesystem::path ShowSaveFileDialogue(char const *title, char const *file_n
             out = std::filesystem::path(fullpath); /*WideToUTF8*/
             CoTaskMemFree(fullpath);
             pShellItem->Release();
-        } else {
+        }
+        else {
             std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "Show", (uint32_t)hr,
                          GetWinAPIErrorString(hr));
         }
         if (pFolder) pFolder->Release();
         pFileSaveDialog->Release();
-    } else {
+    }
+    else {
         std::println("{}:{} - {} hr = {:X} {}", __func__, __LINE__, "CoCreateInstance",
                      (uint32_t)hr, GetWinAPIErrorString(hr));
     }
@@ -458,9 +473,7 @@ std::vector<std::string> argv(int argc) {
     auto u8loc = _create_locale(LC_CTYPE, ".UTF8");
 
     std::vector<std::string> argvu{(size_t)argc};
-    for (int i = 0; i < argc; i++) {
-        argvu[i] = WideToUTF8(argvw[i]);
-    }
+    for (int i = 0; i < argc; i++) { argvu[i] = WideToUTF8(argvw[i]); }
     LocalFree(argvw);
     _free_locale(u8loc);
     return argvu;
@@ -506,7 +519,10 @@ bool FontCrashTest() {
         std::print("{}", std::string(24, '\b'));      // Back to the beginning of what we printed
         std::print("{}", std::string(24, ' '));       // Erase test line if it didn't crash
         std::print("{}", std::string(24, '\b'));      // Back to the beginning of what we printed
-    } catch (...) { result = false; }
+    }
+    catch (...) {
+        result = false;
+    }
     // This changes the console state, so I assume it's not rolled back on throw.
     _wsetlocale(LC_CTYPE, current_locale);
     SetConsoleOutputCP(old_codepage);
